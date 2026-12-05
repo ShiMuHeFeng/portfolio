@@ -1609,9 +1609,27 @@ footer{margin-top:48px;border:3px solid #000;background:var(--yellow);padding:28
     if(name!=='home'){ vHome.querySelectorAll('video').forEach(function(v){ v.pause(); }); }
     if(name!=='yangyi'){ vYang.querySelectorAll('video').forEach(function(v){ v.pause(); }); }
   }
+  // 深链接 #/case/yangyi/honey-sun：上方懒加载图片/字体加载后会撑高布局，
+  // 只在 60ms 滚一次会在布局稳定前落点偏上（曾停在 02 Logo 处）。
+  // 改为多次重试：滚到 honey-sun 区块后检查落点，未稳（距顶端非 84px）就再滚，
+  // 最多 6 次；页面 load 后再补滚一次。
+  function scrollToHoneySun(){
+    var tries=0;
+    function attempt(){
+      var t=document.getElementById('honey-sun');
+      if(!t){ window.scrollTo(0,0); return; }
+      t.scrollIntoView({behavior:'auto', block:'start'});
+      tries++;
+      if(tries<6 && Math.abs(t.getBoundingClientRect().top-84)>2){
+        setTimeout(attempt, 250);
+      }
+    }
+    attempt();
+    window.addEventListener('load', attempt, {once:true});
+  }
   function route(){
     var h=location.hash||'';
-    if(h==='#/case/yangyi/honey-sun'){ showView('yangyi'); setTimeout(function(){ var t=document.getElementById('honey-sun'); if(t){ t.scrollIntoView(); } else { window.scrollTo(0,0); } },60); return; }
+    if(h==='#/case/yangyi/honey-sun'){ showView('yangyi'); scrollToHoneySun(); return; }
     if(h==='#/case/yangyi'){ showView('yangyi'); window.scrollTo(0,0); return; }
     if(h==='#/case/ui/proto'){ showView('proto'); window.scrollTo(0,0); return; }
     if(h==='#/case/ui'){ showView('ui'); window.scrollTo(0,0); return; }
