@@ -521,6 +521,18 @@ footer{margin-top:48px;border:3px solid #000;background:var(--yellow);padding:28
 .proto-overlay h3{font-family:"Archivo Black",sans-serif;font-weight:400;font-size:21px;margin:0 0 9px}
 .proto-overlay p{color:#3D3D3D;font-size:13.5px;line-height:1.8;margin:0 0 24px;font-weight:500}
 
+
+/* 品牌动效 · 一滴蜜里的太阳 */
+.honey-sun-card{background:var(--cream);scroll-margin-top:84px}
+.honey-sun-card .k{font-family:"Space Mono",monospace;font-size:11px;font-weight:700;letter-spacing:.1em;background:#000;color:var(--yellow);display:inline-block;padding:4px 10px}
+.honey-sun-card h3{font-size:clamp(22px,3.4vw,28px);margin:12px 0 8px;line-height:1.3}
+.honey-video{border:3px solid #000;background:#000;box-shadow:5px 5px 0 #000;margin-top:14px}
+.honey-video video{width:100%;aspect-ratio:16/9;display:block;background:#000}
+.honey-meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.honey-meta span{font-family:"Space Mono",monospace;font-size:11.5px;font-weight:700;background:#fff;border:2px solid #000;padding:4px 8px}
+.honey-actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:16px}
+.honey-drive{display:inline-flex;align-items:center;gap:8px;border:3px solid #000;background:#000;color:#fff;padding:11px 18px;font-size:14.5px;font-weight:900;text-decoration:none;box-shadow:4px 4px 0 var(--orange);min-height:48px}
+.honey-drive:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--orange)}
 </style>
 </head>
 <body>
@@ -579,10 +591,10 @@ footer{margin-top:48px;border:3px solid #000;background:var(--yellow);padding:28
         <dl>
           <div class="fact"><dt>我的角色</dt><dd>独立负责 · 指导：倪莹教授</dd></div>
           <div class="fact"><dt>关键决策</dt><dd>定位先行；Logo 前两稿按定位淘汰</dd></div>
-          <div class="fact"><dt>可验证产出</dt><dd>VI 60+ 画板 · 海报 9 张 · 展板 2 张</dd></div>
+          <div class="fact"><dt>可验证产出</dt><dd>VI 60+ 画板 · 海报 9 张 · 展板 2 张 · 品牌动效 15 秒</dd></div>
           <div class="fact"><dt>验证状态</dt><dd>设计交付完成 · 销售反馈未验证</dd></div>
         </dl>
-        <div class="cta"><a class="btn primary" href="#/case/yangyi">看完整案例 →</a></div>
+        <div class="cta"><a class="btn primary" href="#/case/yangyi/honey-sun">看品牌动效《一滴蜜里的太阳》→</a></div>
       </article>
       <article class="proj-card ui-card">
         <span class="k">CASE 02 · 产品 UI · 独立成案</span>
@@ -661,7 +673,7 @@ footer{margin-top:48px;border:3px solid #000;background:var(--yellow);padding:28
   <section id="projects" style="padding-top:28px">
     <div class="sec-head"><div class="no">CASE STUDIES — FULL BREAKDOWN</div><h2>案例详情 · 每个案例一页，讲透一个</h2><p>详情页统一按大厂评审结构写：项目速览（角色 / 目标 / 成功标准）→ 背景与目标 → 调研与洞察 → 策略与决策记录 → 交付 → 结果、验证计划与复盘。广而不深是作品集大忌，所以只留三个，个个讲透。</p></div>
     <div class="entry-grid three">
-      <a class="entry-card" href="#/case/yangyi">
+      <a class="entry-card" href="#/case/yangyi/honey-sun">
         <span class="k">CASE 01 · 品牌全案</span>
         <h3>阳意生态农业品牌全案</h3>
         <p>调研定位、Logo 三稿决策、VI、包装三级、IP 海报、展板布展，外加验证计划与复盘。</p>
@@ -999,6 +1011,24 @@ footer{margin-top:48px;border:3px solid #000;background:var(--yellow);padding:28
         <tr><td>IP 设置</td><td>单 IP / 双 IP（阳小露主 + 蜂小意辅）</td><td>主 IP 管亲近与传播，辅 IP 管产品线与文创线，内容线因此能分工</td><td>放弃单 IP 的低维护成本——单角色撑不起三条内容线</td></tr>
       </tbody>
     </table>
+  </div>
+
+  <div class="card honey-sun-card" id="honey-sun" style="margin-bottom:16px">
+    <span class="k">BRAND MOTION · 品牌动效</span>
+    <h3>品牌动效 · 一滴蜜里的太阳</h3>
+    <p style="color:#222;font-weight:500;margin:0">定稿标志不只是一张静态图——这支 15 秒动效把它的来历演了一遍：<b>品牌标志从一滴液态蜂蜜，一路凝固成扁平的太阳</b>。蜜滴落下、铺展、飞溅，再顺时针凝固成八瓣太阳，最后落版定格为阳意蜂蜜标志与「源自自然生态蜜源」。Logo 为什么长这样，看完这 15 秒就懂了。</p>
+    <div class="honey-video">
+      <video controls preload="metadata" poster="assets/img/honey-sun-poster.png" playsinline aria-label="品牌动效视频：一滴蜜里的太阳——品牌标志从液态蜂蜜凝固成扁平太阳的全过程">
+        <source src="assets/video/honey-sun-web.mp4" type="video/mp4">
+        你的浏览器不支持视频播放，可通过下方云盘链接观看原片。
+      </video>
+    </div>
+    <div class="honey-meta"><span>1920 × 1080</span><span>30 FPS</span><span>15 秒</span><span>网页版 2.1MB</span><span>封面为成片定格帧</span></div>
+    <div class="honey-actions">
+      <a class="honey-drive" href="https://drive.google.com/file/d/1Nh0nAaI2OtFLa-4yRpDjLlFR5p8UJzX1/view?usp=drivesdk" target="_blank" rel="noopener">看 61MB 原片 · Google 云盘 →</a>
+      <span style="font-weight:700;font-size:13.5px">网页内为压缩版，画质与声音以云盘原片为准。</span>
+    </div>
+    <p class="deliver" style="font-size:13.5px;font-weight:700;background:#fff;border:2px solid #000;padding:8px 10px;margin-top:14px">交付 → 品牌动效成片 15 秒（网页版 + 61MB 原片）· 定格封面</p>
   </div>
 
   <div class="card" style="margin-bottom:16px">
@@ -1577,9 +1607,11 @@ footer{margin-top:48px;border:3px solid #000;background:var(--yellow);padding:28
     // 离开详情页时暂停详情页里的视频，避免后台继续播放
     if(name!=='ai'){ vAi.querySelectorAll('video').forEach(function(v){ v.pause(); }); }
     if(name!=='home'){ vHome.querySelectorAll('video').forEach(function(v){ v.pause(); }); }
+    if(name!=='yangyi'){ vYang.querySelectorAll('video').forEach(function(v){ v.pause(); }); }
   }
   function route(){
     var h=location.hash||'';
+    if(h==='#/case/yangyi/honey-sun'){ showView('yangyi'); setTimeout(function(){ var t=document.getElementById('honey-sun'); if(t){ t.scrollIntoView(); } else { window.scrollTo(0,0); } },60); return; }
     if(h==='#/case/yangyi'){ showView('yangyi'); window.scrollTo(0,0); return; }
     if(h==='#/case/ui/proto'){ showView('proto'); window.scrollTo(0,0); return; }
     if(h==='#/case/ui'){ showView('ui'); window.scrollTo(0,0); return; }
