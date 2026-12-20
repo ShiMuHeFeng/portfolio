@@ -51,17 +51,42 @@ h1 small{display:block;font-size:clamp(15px,2vw,20px);letter-spacing:6px;margin-
 .hot:hover{transform:scale(1.18)}
 .hot::after{content:"";position:absolute;inset:-10px;border:2px solid rgba(222,255,101,.75);border-radius:50%;animation:pulse 1.8s infinite}
 @keyframes pulse{0%{transform:scale(.7);opacity:1}100%{transform:scale(1.25);opacity:0}}
-#hotCard{color:#111;position:absolute;z-index:7;right:14px;top:64px;width:min(250px,72%);background:#fff;border:3px solid #111;box-shadow:7px 7px 0 #111;padding:14px 16px;display:none}
+#hotCard{color:#111;position:absolute;z-index:7;right:14px;top:108px;width:min(250px,72%);background:#fff;border:3px solid #111;box-shadow:7px 7px 0 #111;padding:14px 16px;display:none}
 #hotCard.show{display:block}
 #hotCard b{font-size:19px}#hotCard .en2{font-size:12px;font-weight:800;opacity:.6;letter-spacing:.08em}
 #hotCard p{margin:8px 0 0;font-size:14.5px;line-height:1.65;font-weight:600}
 #hotCard .x{position:absolute;right:8px;top:6px;border:none;background:none;font-size:18px;font-weight:900;cursor:pointer}
 @media(max-width:560px){#hotCard{top:auto;bottom:52px;right:10px}#stage .modeTag{font-size:15px}}
 .controls{display:flex;align-items:center;gap:16px;margin-top:18px;flex-wrap:wrap;font-weight:900}
-.controls input[type=range]{flex:1;min-width:180px;accent-color:#c98a2d;height:28px}
 .btn{border:3px solid #111;background:#deff65;color:#111;font-weight:900;padding:9px 16px;box-shadow:4px 4px 0 #111;cursor:pointer;font-size:15px}
 .btn:active{transform:translate(2px,2px);box-shadow:2px 2px 0 #111}
 .hint{font-size:13.5px;opacity:.8;font-weight:700}
+.scrollbox{display:grid;grid-template-columns:1.18fr .82fr;gap:34px;align-items:start}
+.stageCol{position:sticky;top:78px}
+#stage .chapTag{position:absolute;right:14px;top:14px;z-index:5;background:#111;color:#deff65;border:3px solid #111;box-shadow:5px 5px 0 rgba(0,0,0,.45);padding:8px 12px;font-weight:900;font-size:15px;pointer-events:none;white-space:nowrap}
+#stage .chapBar{position:absolute;left:0;bottom:0;height:6px;width:0;background:#deff65;z-index:6;pointer-events:none}
+.chapters{display:flex;flex-direction:column}
+.chapter{min-height:88vh;display:flex;flex-direction:column;justify-content:center;opacity:.32;transition:opacity .45s}
+.chapter.active{opacity:1}
+.chapter .card2{border:3px solid rgba(246,241,231,.55);background:rgba(255,255,255,.06);padding:26px 26px 30px;transition:border-color .45s,box-shadow .45s,transform .45s}
+.chapter.active .card2{border-color:#c98a2d;box-shadow:10px 10px 0 #7a1f2b;transform:translate(-3px,-3px)}
+.chnum{display:inline-block;background:#c98a2d;color:#111;border:2px solid #111;font-weight:900;padding:2px 10px;margin-bottom:14px;align-self:flex-start}
+.chapter h3{font-size:clamp(30px,3.6vw,44px);font-weight:900;line-height:1.12;margin-bottom:12px}
+.chapter p{font-size:17px;line-height:1.75;max-width:26em}
+@media(max-width:900px){
+.scrollbox{display:block}
+.stageCol{position:sticky;top:54px;z-index:20;background:#1c0d10;padding:0 0 12px}
+#stage{aspect-ratio:16/10.5;box-shadow:8px 8px 0 #7a1f2b}
+.controls .hint{display:none}
+.controls{margin-top:12px;gap:10px}
+.chapter{min-height:74vh;justify-content:flex-end;padding-bottom:9vh}
+.chapter .card2{background:#241016;padding:20px 20px 24px}
+.chapter h3{font-size:30px}.chapter p{font-size:16px}
+#stage .chapTag{font-size:12px;padding:6px 8px;right:10px;top:auto;bottom:14px}
+#stage .modeTag{left:10px;top:10px;max-width:47%}
+#stage .modeTag small{font-size:11px}
+#stage .dragTip{font-size:12px;padding:6px 9px;left:10px;transform:none;bottom:14px}
+}
 .phone{max-width:340px;margin:auto}
 .reveal{opacity:0;transform:translateY(26px);transition:opacity .6s,transform .6s}.reveal.in{opacity:1;transform:none}
 footer{padding:56px 0 70px;border-top:3px solid #111}
@@ -88,7 +113,7 @@ footer{padding:56px 0 70px;border-top:3px solid #111}
 <div class="cards">
 <a class="card reveal" style="--c:#ff8a00" href="#yangyi"><img data-asset="yang_hero" alt=""><div><span class="num">01</span><br><b>阳意 YANGYI</b><p>毕设品牌全案：VI、包装、IP、海报、门店一套做完</p></div></a>
 <a class="card reveal" style="--c:#deff65" href="#face"><img data-asset="face_home" alt=""><div><span class="num">02</span><br><b>脸面工程</b><p>小程序 UI/IP/动效原型：大脸 IP 贯穿十屏流程</p></div></a>
-<a class="card reveal" style="--c:#c98a2d" href="#hbn"><img data-asset="hbn_open" alt=""><div><span class="num">03</span><br><b>HBN 花瓣盒</b><p>3D 拆盒交互：拖盖开盒、早 C 晚 A 昼夜光影、成分热点</p></div></a>
+<a class="card reveal" style="--c:#c98a2d" href="#hbn"><img data-asset="hbn_open" alt=""><div><span class="num">03</span><br><b>HBN 花瓣盒</b><p>3D 拆盒交互：滚动分章拆盒、早 C 晚 A 昼夜光影、成分热点</p></div></a>
 <a class="card reveal" style="--c:#8a97a5" href="#qingyan"><img data-asset="qy_hero" alt=""><div><span class="num">04</span><br><b>青砚 QINGYAN</b><p>化妆品概念品牌：板岩研盘 + 四锭陶土的包装概念</p></div></a>
 <a class="card reveal" style="--c:#3d7bd6" href="#ferry"><img data-asset="ferry" alt=""><div><span class="num">05</span><br><b>渡轮 · 蓝调时刻</b><p>AI 短片 12.5 秒：蓝调长镜头与氛围控制</p></div></a>
 </div></div></section>
@@ -125,17 +150,26 @@ footer{padding:56px 0 70px;border-top:3px solid #111}
 
 <section class="case wine" id="hbn" style="--c:#c98a2d"><div class="wrap">
 <div class="case-head"><div><span class="num">03</span><h2>HBN 花瓣礼盒 · 3D 拆盒</h2><p class="en">HBN — Petal Gift Box · Interactive 3D</p></div><span class="badge">3D 交互 · 宣传片迭代中</span></div>
-<div id="stage" class="reveal"><img class="fallback" data-asset="hbn_open" alt="HBN 花瓣礼盒展开">
+<div class="scrollbox" id="scrollbox"><div class="stageCol">
+<div id="stage"><img class="fallback" data-asset="hbn_open" alt="HBN 花瓣礼盒展开">
 <div class="modeTag" id="modeTag">早 C · 晨光<small>阿尔法熊果素 · 提亮晨间肌肤</small></div>
 <button class="hot" data-hot="arbutin" type="button" aria-label="阿尔法熊果素">+</button>
 <button class="hot" data-hot="retinol" type="button" aria-label="视黄醇">+</button>
 <button class="hot" data-hot="rose" type="button" aria-label="玫瑰精华">+</button>
 <div id="hotCard"><button class="x" type="button" aria-label="关闭">✕</button><div class="en2"></div><b></b><p></p></div>
-<div class="dragTip" id="dragTip">抓住盖子往上拖 · 开盒</div></div>
+<div class="chapTag" id="chapTag">01 / 05 · 盖子先动</div><div class="chapBar" id="chapBar"></div>
+<div class="dragTip" id="dragTip">向下滚动拆盒 · 也可抓盖子拖</div></div>
 <div class="controls"><button class="btn" id="playBtn" type="button">▶ 自动开合</button>
 <button class="btn" id="dayNightBtn" type="button" style="background:#ffd98a">切换夜色 · 晚 A</button>
-<span>闭合</span><input id="openRange" type="range" min="0" max="100" value="0" aria-label="礼盒开合"><span>展开</span>
-<span class="hint">抓住盖子往上拖开盒 · 拖空白处旋转 · 点 + 看成分</span></div>
+<span class="hint">滚动分章拆盒 · 抓盖子拖 · 拖空白处旋转 · 点 + 看成分</span></div>
+</div>
+<div class="chapters">
+<article class="chapter" data-ch="0"><div class="card2"><span class="chnum">01 / 05</span><h3>盖子先动</h3><p>玫瑰盒盖先抬起、再后移让位。开盒的第一眼先给盖面，盒体纹丝不动。</p></div></article>
+<article class="chapter" data-ch="1"><div class="card2"><span class="chnum">02 / 05</span><h3>花瓣展开</h3><p>六片花瓣盒壁向外摊开，闭合的六边形轮廓，变成一朵打开的花。</p></div></article>
+<article class="chapter" data-ch="2"><div class="card2"><span class="chnum">03 / 05</span><h3>内托露出</h3><p>花瓣落定，内托台面升起露出——先看见双瓶的座位，再看见瓶子。</p></div></article>
+<article class="chapter" data-ch="3"><div class="card2"><span class="chnum">04 / 05</span><h3>双瓶升起 · 早 C 晚 A</h3><p>两支黑瓶从内托里升起并排站定，晨光一支、夜色一支。点舞台上的 + 看成分，点「切换夜色」换昼夜光影。</p></div></article>
+<article class="chapter" data-ch="4"><div class="card2"><span class="chnum">05 / 05</span><h3>合体收尾</h3><p>倒着收回去：双瓶落座、花瓣合拢、盖子最后扣回，礼盒恢复闭合的完整轮廓。</p></div></article>
+</div></div>
 <div class="lines">
 <div class="line"><b>问题</b><br>化妆品礼盒要大胆、不要标准式，结构本身就是记忆点。</div>
 <div class="line"><b>我做了</b><br>花瓣异形盒结构与视觉方向，Blender 建模渲染，3D 拆盒爆炸交互原型。</div>
@@ -189,7 +223,7 @@ document.querySelectorAll('video').forEach(v=>{new IntersectionObserver(es=>es.f
 
 <script>
 (function(){
-var stage=document.getElementById('stage'),range=document.getElementById('openRange'),btn=document.getElementById('playBtn');
+var stage=document.getElementById('stage'),btn=document.getElementById('playBtn');
 try{
  var renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
  renderer.setPixelRatio(Math.min(devicePixelRatio,2));stage.appendChild(renderer.domElement);
@@ -214,19 +248,21 @@ try{
   if(lid){lidPivot=new THREE.Group();lidPivot.position.set(0,3.88,0);model.add(lidPivot);lidPivot.add(lid);lid.position.set(0,-3.88,0)}
   window.__lidFound=!!lid;
   var bottles=['PART_06_BottleRetinol','PART_07_BottleArbutin'].map(function(n){return model.getObjectByName(n)}).filter(Boolean);
+  var tray=model.getObjectByName('PART_05_BaseTray');
   function clamp01(x){return Math.max(0,Math.min(1,x))}
   function smooth(x){x=clamp01(x);return x*x*(3-2*x)}
   // 时序：先盖子抬起后移翻开，再花瓣展开、双瓶升起；合上自动反序
   function setOpen(v){
-    var lidT=smooth(v/0.45),petalT=smooth((v-0.3)/0.7);
+    var lidT=smooth(v/0.45),petalT=smooth((v-0.42)/0.34),trayT=smooth((v-0.66)/0.18),bottleT=smooth((v-0.82)/0.18);
     morphs.forEach(function(m){m.morphTargetInfluences[0]=1-petalT});
     if(lidPivot){
       var lift=smooth(lidT/0.45),back=smooth((lidT-0.35)/0.65);
       lidPivot.position.set(0,3.88+lift*1.9+back*0.35,-back*2.9);
       lidPivot.rotation.x=-back*0.65;lidPivot.rotation.z=back*0.08;
     }
-    bottles.forEach(function(b){b.position.y=petalT*0.35});
-    window.__openState={v:v,lidT:lidT,petalT:petalT,lidY:lidPivot?+lidPivot.position.y.toFixed(2):null,lidZ:lidPivot?+lidPivot.position.z.toFixed(2):null,lidTilt:lidPivot?+lidPivot.rotation.x.toFixed(2):null};
+    if(tray)tray.position.y=trayT*0.22;
+    bottles.forEach(function(b){b.position.y=trayT*0.22+bottleT*0.55});
+    window.__openState={v:v,lidT:lidT,petalT:petalT,trayT:trayT,bottleT:bottleT,lidY:lidPivot?+lidPivot.position.y.toFixed(2):null,lidZ:lidPivot?+lidPivot.position.z.toFixed(2):null,lidTilt:lidPivot?+lidPivot.rotation.x.toFixed(2):null};
   }
   // 液体发光材质（昼夜切换时改 emissive）
   var liquids=[];
@@ -258,14 +294,13 @@ try{
   });
   // ---- 开合状态与补间（弹性吸附）----
   var openV=0,tween=null,playing=false,t0=0,userTouched=false;
-  function setV(v){openV=v;range.value=Math.max(0,Math.min(100,v*100));setOpen(v);document.getElementById('dragTip').style.opacity=v>0.85?0:1}
+  function setV(v){openV=v;setOpen(v);document.getElementById('dragTip').style.opacity=v>0.85?0:1}
   setV(0);
   function tweenTo(to,dur,back){
     tween={from:openV,to:to,t0:performance.now(),dur:dur||700,back:!!back};
   }
   function stopAuto(){playing=false;btn.textContent='▶ 自动开合'}
-  range.addEventListener('input',function(){userTouched=true;stopAuto();tween=null;setV(range.value/100)});
-  btn.addEventListener('click',function(){userTouched=true;tween=null;playing=!playing;t0=performance.now()-(Math.asin(Math.max(-1,Math.min(1,openV*2-1)))/Math.PI+0.5)*3600;btn.textContent=playing?'⏸ 暂停':'▶ 自动开合'});
+  btn.addEventListener('click',function(){userTouched=true;scrollDrive=false;tween=null;playing=!playing;t0=performance.now()-(Math.asin(Math.max(-1,Math.min(1,openV*2-1)))/Math.PI+0.5)*3600;btn.textContent=playing?'⏸ 暂停':'▶ 自动开合'});
   stage.addEventListener('pointerdown',function(){controls.autoRotate=false},{once:true});
   // ---- 直接拖盖子开盒 ----
   var ray=new THREE.Raycaster(),ndc=new THREE.Vector2(),dragging=false,dragY=0,dragV=0;
@@ -278,7 +313,7 @@ try{
   }
   renderer.domElement.addEventListener('pointerdown',function(e){
     if(hitLid(e)){
-      dragging=true;userTouched=true;stopAuto();tween=null;
+      dragging=true;userTouched=true;scrollDrive=false;stopAuto();tween=null;
       dragY=e.clientY;dragV=openV;controls.enabled=false;
       renderer.domElement.setPointerCapture(e.pointerId);
       document.getElementById('dragTip').style.opacity=0;
@@ -319,25 +354,45 @@ try{
     var w=stage.clientWidth,h=stage.clientHeight,show=openV>0.55;
     Object.keys(HOT).forEach(function(k){
       var el=hotEls[k],a=HOT[k].a;
-      pv.set(a[0]+model.position.x,a[1]+model.position.y+(HOT[k].bottle?window.__openState.petalT*0.35:0),a[2]+model.position.z).project(cam);
+      pv.set(a[0]+model.position.x,a[1]+model.position.y+(HOT[k].bottle?(window.__openState.trayT*0.22+window.__openState.bottleT*0.55):0),a[2]+model.position.z).project(cam);
       var vis=show&&pv.z<1;
       el.style.opacity=vis?1:0;el.style.pointerEvents=vis?'auto':'none';
       if(vis){el.style.left=((pv.x*0.5+0.5)*w)+'px';el.style.top=((-pv.y*0.5+0.5)*h)+'px'}
     });
   }
-  // ---- 滚动叙事：滚到案例自动开盒一次 ----
-  var autoOpened=false;
-  new IntersectionObserver(function(es){
-    es.forEach(function(e){
-      if(e.isIntersecting&&!autoOpened&&!userTouched){
-        autoOpened=true;setTimeout(function(){if(!userTouched)tweenTo(1,1900,false)},350);
-      }
-    });
-  },{threshold:.35}).observe(stage);
-  function resize(){var w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h);cam.aspect=w/h;cam.updateProjectionMatrix()}
+  // ---- 滚动分章拆盒：粘性舞台 + 章节驱动拆解顺序 ----
+  var chapterEls=Array.prototype.slice.call(document.querySelectorAll('.chapter'));
+  var chapTag=document.getElementById('chapTag'),chapBar=document.getElementById('chapBar');
+  var CHV=[[0,0.45],[0.45,0.72],[0.72,0.86],[0.86,1],[1,0]];
+  var CHNAME=['盖子先动','花瓣展开','内托露出','双瓶升起','合体收尾'];
+  var scrollTarget=0,scrollDrive=true,activeCh=-1;
+  function onScrollChapters(){
+    var focusY=window.innerHeight*(window.innerWidth<=900?0.62:0.55),idx=0,local=0;
+    for(var i=0;i<chapterEls.length;i++){
+      var r=chapterEls[i].getBoundingClientRect();
+      if(focusY<r.top){idx=i;local=0;break}
+      if(focusY<=r.bottom){idx=i;local=Math.max(0,Math.min(1,(focusY-r.top)/Math.max(1,r.height)));break}
+      idx=i;local=1;
+    }
+    if(idx!==activeCh){activeCh=idx;scrollDrive=true;
+      chapterEls.forEach(function(el,i){el.classList.toggle('active',i===idx)});
+      chapTag.textContent='0'+(idx+1)+' / 05 · '+CHNAME[idx];
+    }
+    var seg=CHV[idx];scrollTarget=seg[0]+(seg[1]-seg[0])*local;
+    chapBar.style.width=((idx+local)/chapterEls.length*100)+'%';
+    window.__scrollState={activeCh:idx,local:+local.toFixed(3),scrollTarget:+scrollTarget.toFixed(3),scrollDrive:scrollDrive};
+  }
+  window.addEventListener('scroll',onScrollChapters,{passive:true});
+  window.addEventListener('resize',onScrollChapters);
+  onScrollChapters();
+  function resize(){var w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h);cam.aspect=w/h;cam.fov=w<560?34:38;controls.target.y=w<560?0.55:0;cam.updateProjectionMatrix()}
   new ResizeObserver(resize).observe(stage);resize();
   var fb=stage.querySelector('.fallback');if(fb)fb.remove();
   renderer.setAnimationLoop(function(now){
+    if(scrollDrive&&!tween&&!playing&&!dragging){
+      var diff=scrollTarget-openV;
+      if(Math.abs(diff)>0.0005)setV(openV+diff*0.18);else if(openV!==scrollTarget)setV(scrollTarget);
+    }
     if(tween){
       var t=Math.min(1,(now-tween.t0)/tween.dur),e;
       if(tween.back){var c=1.70158,u=t-1;e=1+(c+1)*u*u*u+c*u*u}else{e=t*t*(3-2*t)}
