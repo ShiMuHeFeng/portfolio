@@ -1,0 +1,12 @@
+# 郑券 ZHENG QUAN — 视觉传达 × AI 应用
+
+> 郑券（ZHENG QUAN）2026 作品集：品牌全案、UI/IP、3D 包装交互与 AI 影像。湖南工业大学视觉传达 2026 届。
+
+## 案例
+- [作品集主页](https://shimuhefeng.github.io/portfolio/): 五个案例——阳意生态农业品牌全案、脸面工程、HBN 花瓣礼盒 3D 拆盒、青砚 QINGYAN、渡轮·蓝调时刻。
+- [青砚 QINGYAN](https://shimuhefeng.github.io/portfolio/qingyan/): 虚构品牌概念设计（无水固体研墨护肤），非在售产品。
+
+## 说明
+- HBN 花瓣礼盒为包装设计与 3D 交互案例，页面内可滚动拆盒、自动开合与昼夜切换。
+- 脸面工程为门店招牌评分的 UI/IP 与微信小程序案例。
+- 技能：Photoshop、Illustrator、Figma、After Effects；Blender 基础与 3D 包装交互原型；AI 影像/图像生成工具。

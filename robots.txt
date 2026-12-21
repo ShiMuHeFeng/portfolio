@@ -1,0 +1,17 @@
+User-agent: *
+Allow: /
+
+# AI 搜索/引用类爬虫显式放行（与上方 Allow:/ 行为一致；模型训练类 bot 政策待 Master 定）
+User-agent: OAI-SearchBot
+Allow: /
+User-agent: ChatGPT-User
+Allow: /
+User-agent: PerplexityBot
+Allow: /
+User-agent: Baiduspider
+Allow: /
+User-agent: Bingbot
+Allow: /
+
+Sitemap: https://shimuhefeng.github.io/portfolio/sitemap.xml
+# llms.txt: https://shimuhefeng.github.io/portfolio/llms.txt
